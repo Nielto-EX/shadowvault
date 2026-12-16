@@ -33,11 +33,11 @@ export const SEED_BUILDS: BuildRecord[] = [
     summary_th:
       "บิลด์ซงจินอู (Solo Leveling) สายมีดคู่ล่องหน + กองทัพร่างเงาสำหรับ PoE 2 v1.0 วนคอมโบ Shroud ➜ Blade of Night ฟันระเบิด Ambush, ยิงมีดเวทมนตร์ (Ethereal Knives) จากพรางตัวไม่หลุด Stealth เพื่อแปะเงาทิ่มแทง (Impale) และเอาตัวรอดด้วยคีย์สโตน Embrace the Night (Nightguard) หรือสกิลวิญญาณ เต้นรำภูตผี + ลมร่ายรำ",
     skills: [
-      "Blade of Night (Ambush + Brutality + Concentrated Effect + Close Combat)",
+      "Blade of Night (Find Weakness + Brutality + Concentrated Effect + Close Combat + Unsteady Tempo)",
       "Shroud (Second Wind + Persistence)",
       "Whirling Blades (Impale + Blind + Faster Attacks)",
       "Ethereal Knives / มีดเวทมนตร์ (Impale + Scattershot + Execute)",
-      "Viper Strike (Deadly Poison + Swift Affliction + Execute)",
+      "Viper Strike (Deadly Poison + Acute Affliction + Execute)",
       "Spirit: Ghost Dance / เต้นรำภูตผี (30 Spirit) + Wind Dancer / ลมร่ายรำ (30 Spirit) + Herald of Plague / เฮรัลด์แห่งโรคระบาด (30 Spirit) — *Skip if using Embrace the Night (0 Spirit)*"
     ],
     gear_notes_en:

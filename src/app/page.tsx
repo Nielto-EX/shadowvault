@@ -44,7 +44,7 @@ export default function ShadowVaultPage() {
   const [newClass, setNewClass] = useState("Shadow");
   const [newAsc, setNewAsc] = useState("Infiltrator");
   const [newSummary, setNewSummary] = useState("");
-  const [newSkills, setNewSkills] = useState("Blade of Night (Ambush + Brutality)\nShroud (Second Wind + Persistence)\nGhost Dance / เต้นรำภูตผี (30 Spirit)");
+  const [newSkills, setNewSkills] = useState("Blade of Night (Find Weakness + Brutality)\nShroud (Second Wind + Persistence)\nGhost Dance / เต้นรำภูตผี (30 Spirit)");
   const [newGear, setNewGear] = useState("");
   const [newNodes, setNewNodes] = useState<string[]>(["44683"]);
   const [saving, setSaving] = useState(false);
