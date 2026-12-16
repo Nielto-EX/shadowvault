@@ -21,6 +21,7 @@ import { dict, Lang } from "@/lib/i18n";
 import { BuildRecord, SEED_BUILDS } from "@/lib/seedBuilds";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import PassiveTreeCanvas from "@/components/PassiveTreeCanvas";
+import AscendancyTreeCanvas from "@/components/AscendancyTreeCanvas";
 
 const CLASSES = ["All", "Shadow", "Witch", "Monk", "Ranger", "Warrior", "Sorceress", "Mercenary", "Huntress", "Druid"];
 
@@ -29,7 +30,7 @@ export default function ShadowVaultPage() {
   const t = dict[lang];
 
   const [view, setView] = useState<"hub" | "detail" | "create">("hub");
-  const [detailTab, setDetailTab] = useState<"overview" | "tree" | "skills" | "gear">("overview");
+  const [detailTab, setDetailTab] = useState<"overview" | "tree" | "ascendancy" | "skills" | "gear">("overview");
   const [createStep, setCreateStep] = useState<1 | 2 | 3>(1);
   const [copiedShare, setCopiedShare] = useState(false);
 
@@ -411,8 +412,9 @@ export default function ShadowVaultPage() {
             <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
               {(
                 [
-                  { id: "overview", label: lang === "th" ? "⚡ ภาพรวม & Tree" : "⚡ Overview & Tree" },
-                  { id: "tree", label: lang === "th" ? "🗺️ Passive Tree เต็มจอ" : "🗺️ Full Passive Tree" },
+                  { id: "overview", label: lang === "th" ? "⚡ ภาพรวมทั้งหมด" : "⚡ Full Overview" },
+                  { id: "tree", label: lang === "th" ? "🗺️ Passive Tree" : "🗺️ Passive Tree" },
+                  { id: "ascendancy", label: lang === "th" ? "👑 คลาสเสริม (1–4)" : "👑 Ascendancy (1–4)" },
                   { id: "skills", label: lang === "th" ? "💎 สกิล & สกิลวิญญาณ" : "💎 Skills & Spirit" },
                   { id: "gear", label: lang === "th" ? "🛡️ ของสวมใส่ & Endgame" : "🛡️ Gear & Endgame" }
                 ] as const
@@ -430,6 +432,10 @@ export default function ShadowVaultPage() {
                 </button>
               ))}
             </div>
+
+            {(detailTab === "overview" || detailTab === "ascendancy") && (
+              <AscendancyTreeCanvas lang={lang} />
+            )}
 
             {(detailTab === "overview" || detailTab === "tree") && (
               <div>
