@@ -13,36 +13,37 @@ interface TreeData {
 }
 
 const ASC_TARGETS: Record<"infiltrator" | "assassin", string[]> = {
-  infiltrator: ["1226", "27091", "58418", "29322"],
-  assassin: ["29307", "11312", "63282", "22050"]
+  // Exact 2 -> 4 -> 6 -> 8 pt valid prerequisites from GGG data.json!
+  infiltrator: ["27091", "1226", "58418", "29322"],
+  assassin: ["12799", "29307", "11312", "22050"]
 };
 
 const ASC_STEPS = {
   infiltrator: {
     th: [
-      "Trial 1 (2 แต้ม): Perfect Crime — ดึงดาเมจ 20% ไปลงที่ร่างเงา (Shade) ที่ใกล้ที่สุดก่อนเข้าตัวเรา",
-      "Trial 2 (4 แต้ม): Stolen Sight — ศัตรูที่ติด Blind มีโอกาสติดคริใส่เราลดลง 30% เสริมความถึกตอนพุ่งเข้าดงมอน",
+      "Trial 1 (2 แต้ม): Stolen Sight — ทางผ่านบังคับสู่ Perfect Crime + ลดโอกาสติดคริของศัตรูที่ติด Blind 30%",
+      "Trial 2 (4 แต้ม): Perfect Crime (ต่อจาก Stolen Sight) — ดึงดาเมจ 20% ไปลงที่ร่างเงา (Shade) ที่ใกล้ที่สุดก่อนเข้าตัวเรา",
       "Trial 3 (6 แต้ม): Expert Planning — เพิ่ม +1 Cooldown Use ให้สกิลที่มีคูลดาวน์ (กด Shroud / สกิลเงาได้ต่อเนื่อง)",
       "Trial 4 (8 แต้ม): Target: Maligaro's Workshop — ปลดล็อก Black Venom เพิ่มดาเมจพิษ/เคออสช่วง Endgame"
     ],
     en: [
-      "Trial 1 (2 pts): Perfect Crime — 20% of Hit damage is taken from your nearest Shade's Life before you",
-      "Trial 2 (4 pts): Stolen Sight — Blinded enemies have 30% reduced Critical Hit Chance",
+      "Trial 1 (2 pts): Stolen Sight — Prerequisite for Perfect Crime + Blinded enemies have 30% reduced Crit Chance",
+      "Trial 2 (4 pts): Perfect Crime (via Stolen Sight) — 20% of Hit damage is taken from your nearest Shade's Life before you",
       "Trial 3 (6 pts): Expert Planning — Non-Instant Skills with Cooldowns gain +1 Cooldown Use (Shroud loop)",
       "Trial 4 (8 pts): Target: Maligaro's Workshop — Unlocks Black Venom for Endgame Poison/Chaos scaling"
     ]
   },
   assassin: {
     th: [
-      "Trial 1 (2 แต้ม): Soul Collector — เก็บสแต็ก Killstreak ทุกครั้งที่ฆ่ามอนสเตอร์ ยิ่งฆ่ายิ่งไว",
-      "Trial 2 (4 แต้ม): Into the Shadows — ปลดล็อกสกิล Into The Shadows เข้าสู่เงามืดสไตล์ซงจินอู",
-      "Trial 3 (6 แต้ม): Dark Fortune — ฟื้นฟู 3 Darkness ต่อวินาที เลี้ยงพลังความมืดได้ตลอดเวลา",
+      "Trial 1 (2 แต้ม): Reaper's Touch — ทางผ่านบังคับสู่ Soul Collector + เก็บสแต็ก Reaper's Touch เมื่อฆ่ามอน Rare/Unique",
+      "Trial 2 (4 แต้ม): Soul Collector (ต่อจาก Reaper's Touch) — เก็บสแต็ก Killstreak ทุกครั้งที่ฆ่ามอน ยิ่งฆ่ายิ่งไว",
+      "Trial 3 (6 แต้ม): Into the Shadows — ปลดล็อกสกิล Into The Shadows เข้าสู่เงามืดสไตล์ซงจินอู",
       "Trial 4 (8 แต้ม): Lethal Venom — ทำให้พิษ (Poison) ทำดาเมจเร็วขึ้น 30% ปิดบอสไวสุดๆ"
     ],
     en: [
-      "Trial 1 (2 pts): Soul Collector — Gain Killstreak per Power of slain enemies for insane clear speed",
-      "Trial 2 (4 pts): Into the Shadows — Grants Into The Shadows skill for Sung Jin-Woo stealth ambushes",
-      "Trial 3 (6 pts): Dark Fortune — Regenerate 3 Darkness per second continuously",
+      "Trial 1 (2 pts): Reaper's Touch — Prerequisite for Soul Collector + Gain Reaper's Touch on Rare/Unique kills",
+      "Trial 2 (4 pts): Soul Collector (via Reaper's Touch) — Gain Killstreak per Power of slain enemies for insane clear speed",
+      "Trial 3 (6 pts): Into the Shadows — Grants Into The Shadows skill for Sung Jin-Woo stealth ambushes",
       "Trial 4 (8 pts): Lethal Venom — Poisons you inflict deal Damage 30% faster"
     ]
   }
