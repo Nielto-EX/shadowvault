@@ -22,6 +22,8 @@ import { BuildRecord, SEED_BUILDS } from "@/lib/seedBuilds";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import PassiveTreeCanvas from "@/components/PassiveTreeCanvas";
 import AscendancyTreeCanvas from "@/components/AscendancyTreeCanvas";
+import EquipmentPaperdoll from "@/components/EquipmentPaperdoll";
+import RichSkillSection from "@/components/RichSkillSection";
 
 const CLASSES = ["All", "Shadow", "Witch", "Monk", "Ranger", "Warrior", "Sorceress", "Mercenary", "Huntress", "Druid"];
 
@@ -448,39 +450,43 @@ export default function ShadowVaultPage() {
               </div>
             )}
 
-            {(detailTab === "overview" || detailTab === "skills" || detailTab === "gear") && (
-              <div className="grid gap-6 md:grid-cols-2">
-                {(detailTab === "overview" || detailTab === "skills") && (
-                  <div className="sys-panel rounded-2xl p-5">
-                    <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-cyan-300">
-                      <Layers className="h-4 w-4" />
-                      {t.skillsSection}
-                    </h3>
-                    <ul className="space-y-2.5 text-sm text-slate-200">
-                      {selectedBuild.skills.map((sk, idx) => (
-                        <li
-                          key={idx}
-                          className={`rounded-lg border border-slate-800/80 border-l-4 px-3.5 py-2.5 ${getSkillBorder(sk)}`}
-                        >
-                          {sk}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+            {(detailTab === "overview" || detailTab === "skills") && (
+              selectedBuild.slug === "jin-woo-cringly" ? (
+                <RichSkillSection lang={lang} />
+              ) : (
+                <div className="sys-panel rounded-2xl p-5">
+                  <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-cyan-300">
+                    <Layers className="h-4 w-4" />
+                    {t.skillsSection}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-slate-200">
+                    {selectedBuild.skills.map((sk, idx) => (
+                      <li
+                        key={idx}
+                        className={`rounded-lg border border-slate-800/80 border-l-4 px-3.5 py-2.5 ${getSkillBorder(sk)}`}
+                      >
+                        {sk}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            )}
 
-                {(detailTab === "overview" || detailTab === "gear") && (
-                  <div className="sys-panel rounded-2xl p-5">
-                    <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-amber-300">
-                      <Shield className="h-4 w-4" />
-                      {t.gearSection}
-                    </h3>
-                    <div className="rounded-xl border border-amber-500/30 bg-amber-950/15 p-4 text-sm leading-relaxed text-slate-200">
-                      {lang === "th" ? selectedBuild.gear_notes_th : selectedBuild.gear_notes_en}
-                    </div>
+            {(detailTab === "overview" || detailTab === "gear") && (
+              selectedBuild.slug === "jin-woo-cringly" ? (
+                <EquipmentPaperdoll lang={lang} />
+              ) : (
+                <div className="sys-panel rounded-2xl p-5">
+                  <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-amber-300">
+                    <Shield className="h-4 w-4" />
+                    {t.gearSection}
+                  </h3>
+                  <div className="rounded-xl border border-amber-500/30 bg-amber-950/15 p-4 text-sm leading-relaxed text-slate-200">
+                    {lang === "th" ? selectedBuild.gear_notes_th : selectedBuild.gear_notes_en}
                   </div>
-                )}
-              </div>
+                </div>
+              )
             )}
           </div>
         )}
