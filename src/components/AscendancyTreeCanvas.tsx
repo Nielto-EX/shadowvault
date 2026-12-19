@@ -14,7 +14,7 @@ interface TreeData {
 
 const ASC_TARGETS: Record<"infiltrator" | "assassin", string[]> = {
   // Exact 2 -> 4 -> 6 -> 8 pt valid prerequisites from GGG data.json!
-  infiltrator: ["27091", "1226", "58418", "29322"],
+  infiltrator: ["27091", "1226", "58418", "15622"],
   assassin: ["12799", "29307", "11312", "22050"]
 };
 
@@ -22,15 +22,15 @@ const ASC_STEPS = {
   infiltrator: {
     th: [
       "Trial 1 (2 แต้ม): Stolen Sight — ทางผ่านบังคับสู่ Perfect Crime + ลดโอกาสติดคริของศัตรูที่ติด Blind 30%",
-      "Trial 2 (4 แต้ม): Perfect Crime (ต่อจาก Stolen Sight) — ดึงดาเมจ 20% ไปลงที่ร่างเงา (Shade) ที่ใกล้ที่สุดก่อนเข้าตัวเรา",
-      "Trial 3 (6 แต้ม): Expert Planning — เพิ่ม +1 Cooldown Use ให้สกิลที่มีคูลดาวน์ (กด Shroud / สกิลเงาได้ต่อเนื่อง)",
-      "Trial 4 (8 แต้ม): Target: Maligaro's Workshop — ปลดล็อก Black Venom เพิ่มดาเมจพิษ/เคออสช่วง Endgame"
+      "Trial 2 (4 แต้ม): Perfect Crime (ต่อจาก Stolen Sight) — ดึงดาเมจ 20% ไปลงที่ร่างเงา (แพะรับบาป / Shade) ที่ใกล้ที่สุดก่อนเข้าตัวเรา",
+      "Trial 3 (6 แต้ม): Expert Planning — เพิ่ม +1 Cooldown Use ให้สกิลที่มีคูลดาวน์ (กด Shroud / แพะรับบาป ได้ต่อเนื่อง)",
+      "Trial 4 (8 แต้ม): Target: Cadigan's Forge — ปลดล็อกพลัง Runeforging เสริมพลังรูน Iron Rune บนมีดคู่และเกราะช่วง Endgame"
     ],
     en: [
       "Trial 1 (2 pts): Stolen Sight — Prerequisite for Perfect Crime + Blinded enemies have 30% reduced Crit Chance",
       "Trial 2 (4 pts): Perfect Crime (via Stolen Sight) — 20% of Hit damage is taken from your nearest Shade's Life before you",
-      "Trial 3 (6 pts): Expert Planning — Non-Instant Skills with Cooldowns gain +1 Cooldown Use (Shroud loop)",
-      "Trial 4 (8 pts): Target: Maligaro's Workshop — Unlocks Black Venom for Endgame Poison/Chaos scaling"
+      "Trial 3 (6 pts): Expert Planning — Non-Instant Skills with Cooldowns gain +1 Cooldown Use (Shroud / Scapegoat loop)",
+      "Trial 4 (8 pts): Target: Cadigan's Forge — Unlocks Runeforging to supercharge Iron Runes on your Dual Daggers"
     ]
   },
   assassin: {
