@@ -21,9 +21,7 @@ import { dict, Lang } from "@/lib/i18n";
 import { BuildRecord, SEED_BUILDS } from "@/lib/seedBuilds";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import PassiveTreeCanvas from "@/components/PassiveTreeCanvas";
-import AscendancyTreeCanvas from "@/components/AscendancyTreeCanvas";
-import EquipmentPaperdoll from "@/components/EquipmentPaperdoll";
-import RichSkillSection from "@/components/RichSkillSection";
+import SolvedExilePlanner from "@/components/SolvedExilePlanner";
 
 const CLASSES = ["All", "Shadow", "Witch", "Monk", "Ranger", "Warrior", "Sorceress", "Mercenary", "Huntress", "Druid"];
 
@@ -365,130 +363,14 @@ export default function ShadowVaultPage() {
           </>
         )}
 
-        {/* ================= VIEW 2: BUILD DETAIL ================= */}
+        {/* ================= VIEW 2: SOLVEDEXILE-STYLE BUILD PLANNER ================= */}
         {view === "detail" && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <button
-                onClick={() => setView("hub")}
-                className="text-sm font-semibold text-cyan-400 hover:underline"
-              >
-                {t.backToHub}
-              </button>
-              <button
-                onClick={handleShare}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-slate-200 hover:border-cyan-400 hover:text-cyan-300"
-              >
-                {copiedShare ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
-                {copiedShare ? (lang === "th" ? "คัดลอกลิงก์แล้ว!" : "Link Copied!") : (lang === "th" ? "แชร์บิลด์นี้" : "Share Build")}
-              </button>
-            </div>
-
-            {/* Build Hero Card */}
-            <div className="sys-panel overflow-hidden rounded-2xl p-6">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <div className="mb-2 inline-flex items-center gap-2 rounded-md border border-purple-400/50 bg-purple-600/25 px-3 py-0.5 text-xs font-bold text-purple-200">
-                    <Swords className="h-3.5 w-3.5" />
-                    {selectedBuild.game_class} — {selectedBuild.ascendancy} • Patch {selectedBuild.patch}
-                  </div>
-                  <h1 className="font-rpg text-3xl font-extrabold text-white sm:text-4xl">
-                    {selectedBuild.title}
-                  </h1>
-                  <p className="mt-1 text-sm text-slate-400">Created by {selectedBuild.author}</p>
-                </div>
-                <button
-                  onClick={(e) => handleUpvote(selectedBuild, e)}
-                  className="flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-4 py-2 text-sm font-bold text-cyan-300 transition hover:bg-cyan-500/25"
-                >
-                  <ThumbsUp className="h-4 w-4" />
-                  {t.upvotes}: {selectedBuild.upvotes}
-                </button>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                {lang === "th" ? selectedBuild.summary_th : selectedBuild.summary_en}
-              </p>
-            </div>
-
-            {/* Sticky Detail Section Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
-              {(
-                [
-                  { id: "overview", label: lang === "th" ? "⚡ ภาพรวมทั้งหมด" : "⚡ Full Overview" },
-                  { id: "tree", label: lang === "th" ? "🗺️ Passive Tree" : "🗺️ Passive Tree" },
-                  { id: "ascendancy", label: lang === "th" ? "👑 คลาสเสริม (1–4)" : "👑 Ascendancy (1–4)" },
-                  { id: "skills", label: lang === "th" ? "💎 สกิล & สกิลวิญญาณ" : "💎 Skills & Spirit" },
-                  { id: "gear", label: lang === "th" ? "🛡️ ของสวมใส่ & Endgame" : "🛡️ Gear & Endgame" }
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setDetailTab(tab.id)}
-                  className={`rounded-xl px-4 py-2 text-sm font-bold transition ${
-                    detailTab === tab.id
-                      ? "border border-cyan-400/60 bg-cyan-500/20 text-white shadow-lg shadow-cyan-500/15"
-                      : "border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {(detailTab === "overview" || detailTab === "ascendancy") && (
-              <AscendancyTreeCanvas lang={lang} />
-            )}
-
-            {(detailTab === "overview" || detailTab === "tree") && (
-              <div>
-                <h2 className="font-rpg mb-3 text-lg font-bold text-white">{t.treeTitle}</h2>
-                <PassiveTreeCanvas
-                  lang={lang}
-                  allocatedNodes={selectedBuild.tree_nodes}
-                  showPhaseTabs={selectedBuild.slug === "jin-woo-cringly"}
-                />
-              </div>
-            )}
-
-            {(detailTab === "overview" || detailTab === "skills") && (
-              selectedBuild.slug === "jin-woo-cringly" ? (
-                <RichSkillSection lang={lang} />
-              ) : (
-                <div className="sys-panel rounded-2xl p-5">
-                  <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-cyan-300">
-                    <Layers className="h-4 w-4" />
-                    {t.skillsSection}
-                  </h3>
-                  <ul className="space-y-2.5 text-sm text-slate-200">
-                    {selectedBuild.skills.map((sk, idx) => (
-                      <li
-                        key={idx}
-                        className={`rounded-lg border border-slate-800/80 border-l-4 px-3.5 py-2.5 ${getSkillBorder(sk)}`}
-                      >
-                        {sk}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            )}
-
-            {(detailTab === "overview" || detailTab === "gear") && (
-              selectedBuild.slug === "jin-woo-cringly" ? (
-                <EquipmentPaperdoll lang={lang} />
-              ) : (
-                <div className="sys-panel rounded-2xl p-5">
-                  <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-amber-300">
-                    <Shield className="h-4 w-4" />
-                    {t.gearSection}
-                  </h3>
-                  <div className="rounded-xl border border-amber-500/30 bg-amber-950/15 p-4 text-sm leading-relaxed text-slate-200">
-                    {lang === "th" ? selectedBuild.gear_notes_th : selectedBuild.gear_notes_en}
-                  </div>
-                </div>
-              )
-            )}
-          </div>
+          <SolvedExilePlanner
+            lang={lang}
+            build={selectedBuild}
+            onBack={() => setView("hub")}
+            onUpvote={handleUpvote}
+          />
         )}
 
         {/* ================= VIEW 3: 3-STEP BUILD CREATOR WIZARD ================= */}
